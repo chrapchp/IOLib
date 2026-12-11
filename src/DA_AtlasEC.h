@@ -40,8 +40,11 @@ public:
   }
 
   bool calibrateHigh();
+  bool calibrateHigh(uint32_t microSiemens);
+
   bool calibrateDry();
   bool calibrateLow();
+  bool calibrateLow(uint32_t microSiemens);
   void serialize(Stream *aOutputStream,
                  bool            includeCR);
 

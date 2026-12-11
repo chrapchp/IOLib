@@ -23,6 +23,15 @@ bool DA_AtlasEC::calibrateHigh()
   return (receiveResponse(false, NULL) == 2) ? false : true;
 }
 
+bool DA_AtlasEC::calibrateHigh(uint32_t microSiemens)
+{
+  char command[32];
+  sprintf(command, "Cal,high,%lu", microSiemens);
+  sendCommand(command);
+  delay(ATLAS_WAIT_INTERVAL);
+  return (receiveResponse(false, NULL) == 2) ? false : true;
+}
+
 bool DA_AtlasEC::calibrateDry()
 {
   sendCommand("Cal,dry");
@@ -33,6 +42,15 @@ bool DA_AtlasEC::calibrateDry()
 bool DA_AtlasEC::calibrateLow()
 {
   sendCommand("Cal,low,12880");
+  delay(ATLAS_WAIT_INTERVAL);
+  return (receiveResponse(false, NULL) == 2) ? false : true;
+}
+
+bool DA_AtlasEC::calibrateLow(uint32_t microSiemens)
+{
+  char command[32];
+  sprintf(command, "Cal,low,%lu", microSiemens);
+  sendCommand(command);
   delay(ATLAS_WAIT_INTERVAL);
   return (receiveResponse(false, NULL) == 2) ? false : true;
 }
