@@ -5,7 +5,7 @@
    Date:  2018Jan13
  */
 
-#ifndef DA_ATALAS_EC__H
+#ifndef DA_ATALAS_EC_H
 #define DA_ATALAS_EC_H
 #include "DA_Atlas.h"
 
